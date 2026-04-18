@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WrapOS — Vehicle Wrap Management</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <div class="logo-title">WrapOS</div>
+        <div class="logo-sub">Vehicle Wrap Management</div>
+      </div>
+
+      <div id="internal-nav">
+        <div class="nav-section">Operations</div>
+        <div class="nav-item active" onclick="showPage('dashboard')">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor" opacity="0.8"/><rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor" opacity="0.4"/><rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor" opacity="0.4"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" opacity="0.8"/></svg>
+          Dashboard
+        </div>
+        <div class="nav-item" onclick="showPage('jobs')">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 6h6M5 9h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Job Management
+        </div>
+        <div class="nav-item" onclick="showPage('schedule')">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 1v3M11 1v3M2 7h12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Scheduling
+        </div>
+        <div class="nav-item" onclick="showPage('inventory')">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 4V3a1 1 0 011-1h4a1 1 0 011 1v1" stroke="currentColor" stroke-width="1.2"/><path d="M4 8h8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Inventory
+        </div>
+        <div class="nav-item" onclick="showPage('photos')">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.2"/><circle cx="12.5" cy="5.5" r="0.8" fill="currentColor"/></svg>
+          Photo Docs
+        </div>
+
+        <div class="nav-section">Client Tools</div>
+        <div class="nav-item" onclick="showPage('quote')">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Quote Calculator
+        </div>
+        <div class="nav-item" onclick="showPage('tracker')">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M8 2l4 6-4 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Order Tracker
+        </div>
+        <div class="nav-item" onclick="showPage('approval')">
+          <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Design Approval
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="role-badge">Viewing as:</div>
+        <div class="role-switch">
+          <button class="role-btn active" onclick="setRole('staff', this)">Staff</button>
+          <button class="role-btn" onclick="setRole('client', this)">Client</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+      <!-- Dashboard -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div class="page-title">Good morning — here's today's snapshot</div>
+          <div class="page-sub">Friday, April 18 · 4 active bays · 2 techs on shift</div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="metric-label">Active jobs</div><div class="metric-value blue">12</div></div>
+          <div class="metric"><div class="metric-label">Pending approval</div><div class="metric-value amber">3</div></div>
+          <div class="metric"><div class="metric-label">Completed this week</div><div class="metric-value green">7</div></div>
+          <div class="metric"><div class="metric-label">Low stock alerts</div><div class="metric-value red">2</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Today's jobs needing attention</div>
+          <table class="job-table">
+            <thead><tr><th>Job</th><th>Vehicle</th><th>Status</th><th>Tech</th><th>Due</th></tr></thead>
+            <tbody>
+              <tr onclick="showPage('jobs')"><td>#1042</td><td>2023 Ford F-150</td><td><span class="badge badge-approval">Awaiting approval</span></td><td>Maria</td><td>Today</td></tr>
+              <tr onclick="showPage('jobs')"><td>#1039</td><td>2022 Sprinter Van</td><td><span class="badge badge-printing">Printing</span></td><td>Jake</td><td>Tomorrow</td></tr>
+              <tr onclick="showPage('jobs')"><td>#1038</td><td>2021 Tesla Model 3</td><td><span class="badge badge-install">Installation</span></td><td>Maria</td><td>Today</td></tr>
+              <tr onclick="showPage('jobs')"><td>#1036</td><td>2020 RAM 1500</td><td><span class="badge badge-done">Complete</span></td><td>Jake</td><td>Done</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Job Management -->
+      <div class="page" id="page-jobs">
+        <div class="page-header">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div class="page-title">Job Management</div><div class="page-sub">All active and recent jobs</div></div>
+            <button class="btn btn-primary">+ New Job</button>
+          </div>
+        </div>
+        <div class="card" style="padding:0 0 4px">
+          <table class="job-table">
+            <thead><tr><th style="padding-left:20px">Job ID</th><th>Client</th><th>Vehicle</th><th>Wrap Type</th><th>Status</th><th>Tech</th><th>Deadline</th></tr></thead>
+            <tbody>
+              <tr><td style="padding-left:20px">#1042</td><td>Dave R.</td><td>2023 Ford F-150</td><td>Full color change</td><td><span class="badge badge-approval">Approval</span></td><td>Maria</td><td>Apr 18</td></tr>
+              <tr><td style="padding-left:20px">#1041</td><td>TechCorp LLC</td><td>2022 Sprinter</td><td>Commercial fleet</td><td><span class="badge badge-printing">Printing</span></td><td>Jake</td><td>Apr 19</td></tr>
+              <tr><td style="padding-left:20px">#1040</td><td>Sarah M.</td><td>2024 RAV4</td><td>Chrome delete</td><td><span class="badge badge-design">Design</span></td><td>—</td><td>Apr 22</td></tr>
+              <tr><td style="padding-left:20px">#1039</td><td>Marcus T.</td><td>2021 Tesla M3</td><td>PPF + tint</td><td><span class="badge badge-install">Install</span></td><td>Maria</td><td>Apr 18</td></tr>
+              <tr><td style="padding-left:20px">#1038</td><td>J&amp;B Plumbing</td><td>2020 RAM 1500</td><td>Partial + logo</td><td><span class="badge badge-done">Complete</span></td><td>Jake</td><td>Done</td></tr>
+              <tr><td style="padding-left:20px">#1037</td><td>Anna K.</td><td>2019 Audi Q5</td><td>Color accent</td><td><span class="badge badge-done">Complete</span></td><td>Maria</td><td>Done</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Scheduling -->
+      <div class="page" id="page-schedule">
+        <div class="page-header">
+          <div class="page-title">Bay Scheduling</div>
+          <div class="page-sub">Week of April 18 — 2 bays, 2 techs</div>
+        </div>
+        <div class="card">
+          <div class="sched-grid">
+            <div class="sched-header"></div>
+            <div class="sched-header">Mon 14</div>
+            <div class="sched-header">Tue 15</div>
+            <div class="sched-header">Wed 16</div>
+            <div class="sched-header">Thu 17</div>
+            <div class="sched-header">Fri 18</div>
+            <div class="sched-header">Bay 1</div>
+            <div class="sched-cell"><div class="sched-job job-blue">#1037</div></div>
+            <div class="sched-cell"><div class="sched-job job-blue">#1037</div></div>
+            <div class="sched-cell"><div class="sched-job job-green">#1041</div></div>
+            <div class="sched-cell"><div class="sched-job job-green">#1041</div></div>
+            <div class="sched-cell"><div class="sched-job job-purple">#1039</div></div>
+            <div class="sched-header">Bay 2</div>
+            <div class="sched-cell"></div>
+            <div class="sched-cell"><div class="sched-job job-amber">#1038</div></div>
+            <div class="sched-cell"><div class="sched-job job-amber">#1038</div></div>
+            <div class="sched-cell"><div class="sched-job job-teal">#1042</div></div>
+            <div class="sched-cell"><div class="sched-job job-teal">#1042</div></div>
+            <div class="sched-header">Maria</div>
+            <div class="sched-cell sched-tech">#1037</div>
+            <div class="sched-cell sched-tech">#1037</div>
+            <div class="sched-cell sched-tech">—</div>
+            <div class="sched-cell sched-tech">#1042</div>
+            <div class="sched-cell sched-tech">#1039</div>
+            <div class="sched-header">Jake</div>
+            <div class="sched-cell sched-tech">—</div>
+            <div class="sched-cell sched-tech">#1038</div>
+            <div class="sched-cell sched-tech">#1041</div>
+            <div class="sched-cell sched-tech">#1041</div>
+            <div class="sched-cell sched-tech">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory -->
+      <div class="page" id="page-inventory">
+        <div class="page-header">
+          <div class="page-title">Inventory Tracker</div>
+          <div class="page-sub">Materials, vinyl, laminates — 2 low stock alerts</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Vinyl Roll Stock</div>
+          <div class="inv-row"><span class="dot dot-ok"></span><div class="inv-name">3M 1080 Gloss Black</div><div class="inv-bar-wrap"><div class="inv-bar" style="width:80%;background:#1D9E75"></div></div><div class="inv-count">42 rolls</div></div>
+          <div class="inv-row"><span class="dot dot-ok"></span><div class="inv-name">Avery SW900 Matte White</div><div class="inv-bar-wrap"><div class="inv-bar" style="width:60%;background:#1D9E75"></div></div><div class="inv-count">28 rolls</div></div>
+          <div class="inv-row"><span class="dot dot-alert"></span><div class="inv-name">3M 1080 Chrome Silver</div><div class="inv-bar-wrap"><div class="inv-bar" style="width:15%;background:#E24B4A"></div></div><div class="inv-count inv-alert">3 rolls ⚠</div></div>
+          <div class="inv-row"><span class="dot dot-ok"></span><div class="inv-name">Avery SW900 Gloss Blue</div><div class="inv-bar-wrap"><div class="inv-bar" style="width:45%;background:#378ADD"></div></div><div class="inv-count">18 rolls</div></div>
+          <div class="card-title" style="margin-top:20px">Laminates & Inks</div>
+          <div class="inv-row"><span class="dot dot-ok"></span><div class="inv-name">Gloss overlaminate</div><div class="inv-bar-wrap"><div class="inv-bar" style="width:70%;background:#1D9E75"></div></div><div class="inv-count">15 rolls</div></div>
+          <div class="inv-row"><span class="dot dot-alert"></span><div class="inv-name">Matte overlaminate</div><div class="inv-bar-wrap"><div class="inv-bar" style="width:12%;background:#E24B4A"></div></div><div class="inv-count inv-alert">2 rolls ⚠</div></div>
+          <div class="inv-row"><span class="dot dot-ok"></span><div class="inv-name">Eco-solvent ink set</div><div class="inv-bar-wrap"><div class="inv-bar" style="width:55%;background:#639922"></div></div><div class="inv-count">4 sets</div></div>
+        </div>
+      </div>
+
+      <!-- Photo Docs -->
+      <div class="page" id="page-photos">
+        <div class="page-header">
+          <div class="page-title">Photo Documentation</div>
+          <div class="page-sub">Before/after photos tied to each job</div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <span style="font-size:13px;font-weight:500">#1041 — TechCorp Sprinter Van</span>
+            <button class="btn">+ Upload photos</button>
+          </div>
+          <div class="photo-section-label">Before</div>
+          <div class="photo-grid" style="margin-bottom:16px">
+            <div class="photo-thumb photo-before">Driver side</div>
+            <div class="photo-thumb photo-before">Passenger side</div>
+            <div class="photo-thumb photo-before">Front</div>
+            <div class="photo-thumb photo-before">Rear</div>
+          </div>
+          <div class="photo-section-label">After</div>
+          <div class="photo-grid">
+            <div class="photo-thumb photo-after">Driver side</div>
+            <div class="photo-thumb photo-pending">+ Add</div>
+            <div class="photo-thumb photo-pending">+ Add</div>
+            <div class="photo-thumb photo-pending">+ Add</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote Calculator -->
+      <div class="page" id="page-quote">
+        <div class="page-header">
+          <div class="page-title">Quote Calculator</div>
+          <div class="page-sub">Instant estimate for your wrap project</div>
+        </div>
+        <div class="card" style="max-width:560px">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Vehicle type</label>
+              <select id="vtype" onchange="calcQuote()">
+                <option value="sedan">Sedan / Coupe</option>
+                <option value="suv">SUV / Crossover</option>
+                <option value="truck">Pickup Truck</option>
+                <option value="van">Cargo Van / Sprinter</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Wrap coverage</label>
+              <select id="coverage" onchange="calcQuote()">
+                <option value="full">Full wrap</option>
+                <option value="partial">Partial (hood + roof)</option>
+                <option value="accent">Accent / Trim only</option>
+                <option value="ppf">PPF only</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Material</label>
+              <select id="material" onchange="calcQuote()">
+                <option value="standard">Standard vinyl</option>
+                <option value="premium">Premium (3M / Avery)</option>
+                <option value="chrome">Chrome / specialty</option>
+                <option value="ppf">PPF film</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Design complexity</label>
+              <select id="design" onchange="calcQuote()">
+                <option value="solid">Solid color change</option>
+                <option value="simple">Simple graphics</option>
+                <option value="complex">Custom complex design</option>
+              </select>
+            </div>
+          </div>
+          <div class="estimate-box">
+            <div class="estimate-label">Estimated price range</div>
+            <div class="estimate-price" id="quote-out">$1,200 – $1,600</div>
+            <div class="estimate-note">Includes materials, labor & laminate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Tracker -->
+      <div class="page" id="page-tracker">
+        <div class="page-header">
+          <div class="page-title">Order Tracker</div>
+          <div class="page-sub">Track your vehicle through production</div>
+        </div>
+
+        <div class="order-card">
+          <div class="order-top">
+            <div>
+              <div class="order-id">Job #1042</div>
+              <div class="order-vehicle">2023 Ford F-150 · Full color change</div>
+              <div class="order-desc">Matte black · Submitted Apr 14</div>
+            </div>
+            <span class="badge badge-approval">Awaiting Approval</span>
+          </div>
+          <div class="pipeline">
+            <div class="pipe-step"><div class="pipe-dot pipe-done">✓</div><div class="pipe-label">Design</div></div>
+            <div class="pipe-connector pipe-connector-done"></div>
+            <div class="pipe-step"><div class="pipe-dot pipe-active">2</div><div class="pipe-label pipe-label-active">Approval</div></div>
+            <div class="pipe-connector"></div>
+            <div class="pipe-step"><div class="pipe-dot pipe-pending">3</div><div class="pipe-label">Printing</div></div>
+            <div class="pipe-connector"></div>
+            <div class="pipe-step"><div class="pipe-dot pipe-pending">4</div><div class="pipe-label">Install</div></div>
+          </div>
+        </div>
+
+        <div class="order-card">
+          <div class="order-top">
+            <div>
+              <div class="order-id">Job #1039</div>
+              <div class="order-vehicle">2021 Tesla Model 3 · PPF + Tint</div>
+              <div class="order-desc">Full front PPF · Submitted Apr 10</div>
+            </div>
+            <span class="badge badge-install">Installation</span>
+          </div>
+          <div class="pipeline">
+            <div class="pipe-step"><div class="pipe-dot pipe-done">✓</div><div class="pipe-label">Design</div></div>
+            <div class="pipe-connector pipe-connector-done"></div>
+            <div class="pipe-step"><div class="pipe-dot pipe-done">✓</div><div class="pipe-label">Approval</div></div>
+            <div class="pipe-connector pipe-connector-done"></div>
+            <div class="pipe-step"><div class="pipe-dot pipe-done">✓</div><div class="pipe-label">Printing</div></div>
+            <div class="pipe-connector pipe-connector-done"></div>
+            <div class="pipe-step"><div class="pipe-dot pipe-active">4</div><div class="pipe-label pipe-label-active">Install</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Design Approval -->
+      <div class="page" id="page-approval">
+        <div class="page-header">
+          <div class="page-title">Design Approval Portal</div>
+          <div class="page-sub">Review and approve your wrap design proof</div>
+        </div>
+        <div class="card" style="max-width:600px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div>
+              <div style="font-size:13px;font-weight:500">Job #1042 — Ford F-150 Matte Black</div>
+              <div style="font-size:12px;color:#6b7280;margin-top:2px">Proof v2 · Sent April 17</div>
+            </div>
+            <span class="badge badge-approval">Needs review</span>
+          </div>
+          <div class="proof-viewer">Design proof mockup renders here<br><span style="font-size:11px;margin-top:4px;display:block">Vehicle wrap visualization</span></div>
+          <div style="font-size:12px;font-weight:500;color:#6b7280;margin-bottom:8px">Comments</div>
+          <div class="comment-box">
+            <div class="comment-author">Maria (Designer) · Apr 17</div>
+            <div class="comment-text">Updated the side graphics as requested. Shifted logo placement 2" forward. Let me know if this looks right!</div>
+          </div>
+          <div class="comment-box">
+            <div class="comment-author">Dave R. (Client) · Apr 17</div>
+            <div class="comment-text">Looks much better! Can we make the logo slightly larger?</div>
+          </div>
+          <div class="action-row">
+            <button class="btn btn-approve">Approve & sign off</button>
+            <button class="btn btn-revise">Request revision</button>
+            <button class="btn">Download PDF</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main -->
+  </div><!-- /app -->
+
+  <script src="src/app.js"></script>
+</body>
+</html>
